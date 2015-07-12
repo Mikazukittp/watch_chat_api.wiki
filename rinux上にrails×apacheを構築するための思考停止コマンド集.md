@@ -1,5 +1,6 @@
 ## railsサーバの構築メモ
 何度も構築していて毎回ググるのもアホらしくなってきたので、備忘録的にコマンドを残します。
+思考停止して以下のコマンドを叩いていくと30分くらいでrailsが動きます。
 
 ### gitのインストール
     $ sudo yum install git
@@ -22,7 +23,6 @@
 ### rubyのインストール
 
     $ rbenv install #{お好きなバージョンをどうぞ}
-
     $ rbenv global #{お好きなバージョンをどうぞ}
 
 使うバージョンを指定する
@@ -42,7 +42,14 @@
     $ cd #{プロジェクトのディレクトリ名}
     $ gem install bundler
     $ bundle install --path vendor/bundle
+
+railsもbundlerで管理したいからgem install railsはやらない
+
     $ RAILS_ENV=production bundle exec rake db:migrate
+
+本番環境用のDBをつくってる
+
+### アパッチのインストール
 
     $ gem install passenger
     $ sudo chmod o+x "/home/#{ユーザ名}"
@@ -52,12 +59,14 @@ passenger-install-apache2-moduleのインストールに必要
     $ passenger-install-apache2-module
 
 ※もし低スペックのイメージを使用している場合はメモリ足りない方swap領域作ってね、的なことを言われるのでその場合は従う
+
     $ sudo dd if=/dev/zero of=/swap bs=1M count=1024
     $ sudo mkswap /swap
     $ sudo swapon /swap
 
 
 途中でhttp.confにこれを書いてね、的なことを言われるので従う
+    $ sudo vim /etc/httpd/conf/gttp.conf
 
     <IfModule mod_passenger.c>
        PassengerRoot /home/mikazuki_ttp_gmail_com/.rbenv/versions/2.1.1/lib/ruby/gems/2.1.0/gems/passenger-5.0.13
@@ -68,8 +77,8 @@ passenger-install-apache2-moduleのインストールに必要
     <VirtualHost *:80>
       ServerName 130.211.240.192
       # !!! Be sure to point DocumentRoot to 'public'!
-      DocumentRoot /watch_chat_api/public    
-      <Directory /watch_chat_api/public>
+      DocumentRoot /var/www_html/watch_chat_api/public    
+      <Directory /var/www_html/watch_chat_api/public>
          # This relaxes Apache security settings.
          AllowOverride all
          # MultiViews must be turned off.
@@ -79,12 +88,12 @@ passenger-install-apache2-moduleのインストールに必要
       </Directory>
     </VirtualHost>
 
+※GCEのCentosだとSErinuxが云々でpassenger.soがapacheから見られない（権限設定してもダメ）なので以下を実行
     $ sudo setenforce 0
-SErinuxがうんぬんとか、こいつやんないと動かなかった
 
     $ vim config/secret.yml
 んでハッシュ化された文字列をproductionのところに書いてやる
 
     $ sudo service httpd restart
 
-これで動くはず！
+めでたし！
