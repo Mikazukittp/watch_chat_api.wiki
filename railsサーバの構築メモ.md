@@ -62,9 +62,16 @@
 passenger-install-apache2-moduleのインストールに必要
 
 `$ passenger-install-apache2-module`
+
+※もし低スペックのイメージを使用している場合はメモリ足りない方swap領域作ってね、的なことを言われるのでその場合は従う
+`$ sudo dd if=/dev/zero of=/swap bs=1M count=1024`
+`$ sudo mkswap /swap`
+`$ sudo swapon /swap`
+
+
 途中でhttp.confにこれを書いてね、的なことを言われるので従う
 
-   <IfModule mod_passenger.c>
+ `  <IfModule mod_passenger.c>
      PassengerRoot /home/mikazuki_ttp_gmail_com/.rbenv/versions/2.1.1/lib/ruby/gems/2.1.0/gems/passenger-5.0.13
      PassengerDefaultRuby /home/mikazuki_ttp_gmail_com/.rbenv/versions/2.1.1/bin/ruby
    </IfModule>
@@ -80,7 +87,7 @@ passenger-install-apache2-moduleのインストールに必要
          # Uncomment this if you're on Apache >= 2.4:
          #Require all granted
       </Directory>
-   </VirtualHost>
+   </VirtualHost>`
 
 `$ sudo setenforce 0`
 SErinuxがうんぬんとか、こいつやんないと動かなかった
