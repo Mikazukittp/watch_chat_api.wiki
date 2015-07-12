@@ -22,6 +22,15 @@ updated_at: "2015-07-11 08:27:07">
 |:---:|:---:|:---:|:---:|
 |(String)|gcm_id|aaaaaaaaaaaaa1111|ユーザーID|
 ###response
+httpヘッダーで200返却
+
+
+## ③メッセージAPI（POST）
+###request
+|型|変数名|サンプル値|備考|
+|:---:|:---:|:---:|:---:|
+|(String)|gcm_id|aaaaaaaaaaaaa1111|ユーザーID|
+
 
 
 
