@@ -62,6 +62,7 @@
 passenger-install-apache2-moduleのインストールに必要
 
 `$ passenger-install-apache2-module`
+途中でhttp.confにこれを書いてね、的なことを言われるので従う
 
    <IfModule mod_passenger.c>
      PassengerRoot /home/mikazuki_ttp_gmail_com/.rbenv/versions/2.1.1/lib/ruby/gems/2.1.0/gems/passenger-5.0.13
@@ -80,3 +81,13 @@ passenger-install-apache2-moduleのインストールに必要
          #Require all granted
       </Directory>
    </VirtualHost>
+
+`$ sudo setenforce 0`
+SErinuxがうんぬんとか、こいつやんないと動かなかった
+
+`$ vim config/secret.yml`
+んでハッシュ化された文字列をproductionのところに書いてやる
+
+`$ sudo service httpd restart`
+
+これで動くはず！
