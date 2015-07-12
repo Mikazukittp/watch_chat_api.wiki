@@ -5,6 +5,6 @@
 |(Integer)|id|1|デフォルトで割り振られる一意なid|
 |(String)|name|sarashiyaさらし|日本語or英数字|
 |(String)|gcm_id|axaxaxaxax|native側で発行するtokenの値|
-|(Integer)|relation_id|1|現在connectionが貼られているid|
+|(Integer)|relation_id|2|現在connectionが貼られているid|
 |(Datetime)|created_at|"2015-07-11 08:22:57"|timestampの値|
 |(Datetime)|updated_at|"2015-07-11 08:27:07"|timestampの値|
