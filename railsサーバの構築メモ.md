@@ -1,28 +1,42 @@
 ## railsサーバの構築メモ
 何度も構築していて毎回ググるのもアホらしくなってきたので、備忘録的にコマンドを残します。
 
-
+### gitのインストール
 `$ sudo yum install git`
 
+### もろもろrailsやrubyに必要なやつら
 `$ sudo yum -y install gcc-c++ glibc-headers openssl-devel readline libyaml-devel readline-devel zlib zlib-devel libffi-devel libxml2 libxslt libxml2-devel libxslt-devel sqlite-devel`
 
-`$ cd`
-
-`$ git clone git://github.com/sstephenson/rbenv.git .rbenv`
+### rbenvのインストール
+`$ git clone git://github.com/sstephenson/rbenv.git ~/.rbenv`
 
 `$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile`
 
 `$ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile`
 
+`$ source ~/.bash_profile`
+
+この辺でpathを通してあげている
+
 `$ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build`
+
+あくまでもrbenvはrubyのバージョンを切り替えるツール、このruby-buildっていうライブラリを使って初めてインストールとかできるようになる
+
+### rubyのインストール
 
 `$ rbenv install #{お好きなバージョンをどうぞ}`
 
 `$ rbenv global #{お好きなバージョンをどうぞ}`
 
+使うバージョンを指定する
+
 ここまででrubyのインストールは終わり
 
+### いよいよrailsの構築
+
 `$ sudo chown -R #{ユーザー名} /var/`
+
+パーミッション周りがめんどいのでえいやっとやってしまう（よくない）
 
 `$ mkdir /var/www`
 
@@ -42,3 +56,27 @@
 
 `$ gem install passenger`
 
+`$ sudo chmod o+x "/home/mikazuki_ttp_gmail_com"`
+
+`$ sudo yum install libcurl-devel httpd httpd-devel apr-devel apr-util-devel`
+passenger-install-apache2-moduleのインストールに必要
+
+`$ passenger-install-apache2-module`
+
+   <IfModule mod_passenger.c>
+     PassengerRoot /home/mikazuki_ttp_gmail_com/.rbenv/versions/2.1.1/lib/ruby/gems/2.1.0/gems/passenger-5.0.13
+     PassengerDefaultRuby /home/mikazuki_ttp_gmail_com/.rbenv/versions/2.1.1/bin/ruby
+   </IfModule>
+   <VirtualHost *:80>
+      ServerName 130.211.240.192
+      # !!! Be sure to point DocumentRoot to 'public'!
+      DocumentRoot /watch_chat_api/public    
+      <Directory /watch_chat_api/public>
+         # This relaxes Apache security settings.
+         AllowOverride all
+         # MultiViews must be turned off.
+         Options -MultiViews
+         # Uncomment this if you're on Apache >= 2.4:
+         #Require all granted
+      </Directory>
+   </VirtualHost>
