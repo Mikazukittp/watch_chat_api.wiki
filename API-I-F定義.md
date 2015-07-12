@@ -22,7 +22,7 @@ updated_at: "2015-07-11 08:27:07">
 |:---:|:---:|:---:|:---:|
 |(Integer)|id|1|ユーザーID|
 ###response
-httpヘッダーで200返却
+httpヘッダーで200返却   
 res_message:"解除に成功しました"
 
 ## ③メッセージAPI（POST）
@@ -32,7 +32,7 @@ res_message:"解除に成功しました"
 |(Integer)|id|1|ユーザーID|
 |(String)|message|こんにちは|相手に送るメッセージ|
 ###response
-httpヘッダーで200返却
+httpヘッダーで200返却   
 res_message:"messageを送信しました"
 
 ## ④コネクションAPI（GET）
@@ -41,10 +41,10 @@ res_message:"messageを送信しました"
 |:---:|:---:|:---:|:---:|
 |(Integer)|id|1|ユーザーID|
 ###response
-httpヘッダーで200返却
+httpヘッダーで200返却   　
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
 |(String)|name|まっつん|コネクション相手の名前|
-httpヘッダーで404返却
+httpヘッダーで404返却   
 res_message:"現在接続できる相手はいません"
 
