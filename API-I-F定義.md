@@ -15,3 +15,13 @@ created_at: "2015-07-11 08:22:57"
 created_at: "2015-07-11 08:22:57"
 updated_at: "2015-07-11 08:27:07">
 }
+
+## ②ユーザー解除API(GET)
+###request
+|型|変数名|サンプル値|備考|
+|:---:|:---:|:---:|:---:|
+|(String)|gcm_id|aaaaaaaaaaaaa1111|ユーザーID|
+###response
+
+
+
