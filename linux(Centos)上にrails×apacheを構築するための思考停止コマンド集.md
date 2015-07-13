@@ -30,14 +30,11 @@
 
 ### いよいよrailsの構築
 
-    $ sudo chown -R #{ユーザー名} /var/
-
-パーミッション周りがめんどいのでえいやっとやってしまう（よくない）
-
-    $ mkdir /var/www
-    $ mkdir /var/www/html
+    $ sudo mkdir /var/www
+    $ sudo mkdir /var/www/html
     $ cd /var/www/html
-    $ git clone #{プロジェクトのリポジトリを指定}
+    $ sudo git clone #{プロジェクトのリポジトリを指定}
+    $ sudo chown -R #{ユーザー名} #{プロジェクトのディレクトリ名}
     $ cd #{プロジェクトのディレクトリ名}
     $ gem install bundler
     $ bundle install --path vendor/bundle
@@ -88,6 +85,7 @@ passenger-install-apache2-moduleのインストールに必要
     </VirtualHost>
 
 ※GCEのCentosだとSELinuxが云々でpassenger.soがapacheから見られない（権限設定してもダメ）なので以下を実行
+
     $ sudo setenforce 0
 
     $ vim config/secret.yml
