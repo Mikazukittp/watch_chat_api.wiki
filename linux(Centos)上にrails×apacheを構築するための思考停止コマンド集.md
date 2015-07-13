@@ -87,7 +87,7 @@ passenger-install-apache2-moduleのインストールに必要
       </Directory>
     </VirtualHost>
 
-※GCEのCentosだとSErinuxが云々でpassenger.soがapacheから見られない（権限設定してもダメ）なので以下を実行
+※GCEのCentosだとSELinuxが云々でpassenger.soがapacheから見られない（権限設定してもダメ）なので以下を実行
     $ sudo setenforce 0
 
     $ vim config/secret.yml
