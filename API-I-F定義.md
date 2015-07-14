@@ -1,10 +1,11 @@
 # I/F定義
 ## ①ユーザー登録API(POST)
-### request
+### url
 ####andrid
 【POST】/api/v1/i/users/
 ####ios
 【POST】/api/v1/a/users/
+### request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
 |(String)|name|さらしー谷|日本語or英数字|
@@ -22,11 +23,12 @@ updated_at: "2015-07-11 08:27:07">
 }
 
 ## ②ユーザー解除API(DELETE)
-###request
+###url
 ####andrid
 【DELETE】/api/v1/i/connection/:id
 ####ios
 【DELETE】/api/v1/a/connection/:id
+###request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
 |(Integer)|id|1|ユーザーID|
@@ -55,11 +57,12 @@ res_message:"解除に成功しました"
 Message message   
 
 ## ④コネクションAPI（GET）
-###request
+###url
 ####andrid
 【GET】/api/v1/i/connection/:id
 ####ios
 【GET】/api/v1/a/connection/:id
+###request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
 |(Integer)|id|1|ユーザーID|
@@ -75,4 +78,3 @@ created_at: "2015-07-11 08:22:57"
 created_at: "2015-07-11 08:22:57"
 updated_at: "2015-07-11 08:27:07">
 }
-
