@@ -26,14 +26,24 @@ httpヘッダーで200返却
 res_message:"解除に成功しました"
 
 ## ③メッセージAPI（POST）
+###url
+####android
+【POST】/api/v1/a/messages
+####ios
+【POST】/api/v1/i/messages
 ###request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
-|(Integer)|id|1|ユーザーID|
-|(String)|message|こんにちは|相手に送るメッセージ|
+|(Integer)|sender_id|1|送信者のID|
+|(String)|contet|こんにちは|相手に送るメッセージ|
+
+例：{
+    "sender_id": 1,
+    "content": "やっほー"
+}
+
 ###response
-httpヘッダーで200返却   
-res_message:"messageを送信しました"
+Message message   
 
 ## ④コネクションAPI（GET）
 ###request
