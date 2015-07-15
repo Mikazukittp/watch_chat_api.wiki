@@ -30,6 +30,7 @@ updated_at: "2015-07-11 08:27:07">
 ###response
 httpヘッダーで203返却   
 res_message:"解除に成功しました"
+push_type:"delete"
 
 ## ③メッセージAPI（POST）
 【POST】/api/v1/messages
@@ -46,6 +47,7 @@ res_message:"解除に成功しました"
 
 ###response
 Message message   
+push_type:"massage"
 
 ## ④コネクションAPI（GET）
 【GET】/api/v1/connection/:id
@@ -65,3 +67,4 @@ created_at: "2015-07-11 08:22:57"
 created_at: "2015-07-11 08:22:57"
 updated_at: "2015-07-11 08:27:07">
 }
+push_type:"connect"
