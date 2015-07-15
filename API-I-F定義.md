@@ -1,15 +1,13 @@
 # I/F定義
 ## ①ユーザー登録API(POST)
 ### url
-####andrid
-【POST】/api/v1/i/users/
-####ios
-【POST】/api/v1/a/users/
+【POST】/api/v1/users/
 ### request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
 |(String)|name|さらしー谷|日本語or英数字|
 |(String)|gcm_id|aaaaaaaaaaaaa1111|token（現状長さ制限なし）|
+|(String)|device_type|ios|apiの処理を振り分ける為のos|
 ### response
 httpヘッダーで201返却 
 User{
@@ -24,10 +22,7 @@ updated_at: "2015-07-11 08:27:07">
 
 ## ②ユーザー解除API(DELETE)
 ###url
-####andrid
-【DELETE】/api/v1/i/connection/:id
-####ios
-【DELETE】/api/v1/a/connection/:id
+【DELETE】/api/v1/connection/:id
 ###request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
@@ -37,11 +32,7 @@ httpヘッダーで203返却
 res_message:"解除に成功しました"
 
 ## ③メッセージAPI（POST）
-###url
-####android
-【POST】/api/v1/a/messages
-####ios
-【POST】/api/v1/i/messages
+【POST】/api/v1/messages
 ###request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
@@ -57,11 +48,7 @@ res_message:"解除に成功しました"
 Message message   
 
 ## ④コネクションAPI（GET）
-###url
-####andrid
-【GET】/api/v1/i/connection/:id
-####ios
-【GET】/api/v1/a/connection/:id
+【GET】/api/v1/connection/:id
 ###request
 |型|変数名|サンプル値|備考|
 |:---:|:---:|:---:|:---:|
